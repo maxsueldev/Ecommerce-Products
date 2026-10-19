@@ -1,43 +1,93 @@
-# Ecommerce Products
+# 🛍️ Ecommerce Products
 
-![GitHub repo size](https://img.shields.io/github/repo-size/maxsueldev/Ecommerce-Products?style=for-the-badge)
-![GitHub language count](https://img.shields.io/github/languages/count/maxsueldev/Ecommerce-Products?style=for-the-badge)
+Aplicação web de e-commerce desenvolvida com React e TypeScript, com listagem de produtos e gerenciamento compartilhado do estado de produtos e do carrinho de compras.
 
-<img src="ecommerceProducts.png" alt="Exemplo imagem">
+## 🚀 Demonstração
 
-> Ecommerce de produtos com gerenciamento dos estados de carrinho e produtos usando Context API
+**[Acessar Ecommerce Products](https://ecommerce-products-max.vercel.app/)**
 
-<br>
+## ✨ Funcionalidades
 
-## 📋 Pré-requisitos
+- Exibição de produtos obtidos de uma API local.
+- Gerenciamento compartilhado dos dados dos produtos.
+- Gerenciamento do estado do carrinho de compras.
+- Navegação entre páginas com React Router DOM.
+- Interface estilizada com Tailwind CSS.
+- Ícones com Lucide React.
 
-[NodeJS](https://nodejs.org/pt) - Ambiente de execução JavaScript no lado do servidor, que permite criar aplicações rápidas e escaláveis
+## 🛠️ Tecnologias utilizadas
 
-<br>
+- React
+- TypeScript
+- Tailwind CSS
+- React Router DOM
+- Context API
+- Fetch API
+- JSON Server
+- Lucide React
+- Vite
 
-## 🛠️ Construído com
-* [React](https://pt-br.react.dev/) - Biblioteca JavaScript para construção de interfaces de usuário interativas e dinâmicas;
-* [TypeScript](https://www.typescriptlang.org/) - Linguagem que adiciona tipagem estática ao JavaScript;
-* [Tailwind](https://tailwindcss.com/) - Framework CSS baseado em utilitários para estilizar rapidamente;
-* [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) - Interface JavaScript que permite realizar requisições HTTP assíncronas para obter ou enviar dados de/para um servidor;
-* [Lucide](https://lucide.dev/) - Coleção de ícones open-source para projetos web;
-<br>
+## 📸 Captura de tela
 
-## ⚙️ Executando o projeto
+![Interface do Ecommerce Products](./ecommerceProducts.png)
 
-```
+## ⚙️ Como executar localmente
+
+### Pré-requisitos
+
+- Node.js
+- npm
+
+### 1. Clone o repositório
+
+```bash
 git clone https://github.com/maxsueldev/Ecommerce-Products.git
 ```
 
-* Abra a raiz do projeto e execute: 
+### 2. Entre na pasta do projeto
 
+```bash
+cd Ecommerce-Products
 ```
+
+### 3. Instale as dependências
+
+```bash
 npm install
 ```
 
-* E em seguida: 
+### 4. Inicie a API local de produtos
 
-```
+Em um terminal, execute:
+
+```bash
 npm run server
+```
+
+O JSON Server disponibiliza os dados definidos em `data/products.json` na porta `8000`.
+
+Mantenha esse terminal aberto enquanto utiliza a aplicação localmente.
+
+### 5. Inicie a aplicação React
+
+Abra outro terminal na pasta do projeto e execute:
+
+```bash
 npm run dev
 ```
+
+O Vite exibirá no terminal o endereço local da aplicação.
+
+## 📦 Scripts disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Inicia o servidor de desenvolvimento. |
+| `npm run server` | Inicia o JSON Server na porta 8000. |
+| `npm run build` | Verifica os tipos e gera a versão de produção. |
+| `npm run lint` | Executa o ESLint. |
+| `npm run preview` | Permite visualizar localmente a versão compilada. |
+
+## 🎯 Objetivo do projeto
+
+Projeto pessoal de estudo e prática de desenvolvimento Front-End, com foco em React, TypeScript, gerenciamento de estado, consumo de dados e construção de interfaces para e-commerce.
