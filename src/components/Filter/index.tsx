@@ -13,7 +13,7 @@ const Filter = ({
 }: IFilterProps) => {
   return (
     <div
-      className={`py-2 px-3 border border-outlinevariant rounded-2xl ${filter === filterSelected ? "bg-primary text-surfacecontainerlowest" : "bg-surfacecontainerlowest text-primary"}`}
+      className={`py-2 px-3 border border-outlinevariant rounded-2xl cursor-pointer ${filter === filterSelected ? "bg-primary text-surfacecontainerlowest" : "bg-surfacecontainerlowest text-primary"}`}
       onClick={() => setFilterSelected(filter)}
     >
       <p className="text-xs font-semibold">{filter}</p>

@@ -7,6 +7,46 @@
       "price": 649.9,
       "category": "Áudio",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/fone.png"
+    },
+    {
+      "id": 1,
+      "name": "Teclado Mecânico Compacto 75%",
+      "description": "Switches táteis silenciosos, conexão USB-C e estrutura em alumínio.",
+      "price": 489.0,
+      "category": "Periféricos",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/teclado.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Luminária de Mesa Minimalista",
+      "description": "Ajuste contínuo de temperatura de cor e haste articulada em metal.",
+      "price": 329.9,
+      "category": "Escritório",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/luminaria.png"
+    },
+    {
+      "id": 3,
+      "name": "Garrafa Térmica Aço Matte",
+      "description": "Parede dupla em inox 18/8 que conserva bebidas geladas por 24 horas.",
+      "price": 149.9,
+      "category": "Acessórios",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/garrafa.png"
+    },
+    {
+      "id": 4,
+      "name": "Mochila Urbana Impermeável",
+      "description": "Compartimento acolchoado para notebook de 16 e zíperes selados.",
+      "price": 389.0,
+      "category": "Acessórios",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/mochila.png"
+    },
+    {
+      "id": 5,
+      "name": "Caneca Cerâmica Artesanal",
+      "description": "Queima em alta temperatura com esmalte acetinado e alça ergonômica.",
+      "price": 89.9,
+      "category": "Casa",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/caneca.png"
     }
   ]
 }

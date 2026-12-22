@@ -5,4 +5,5 @@ export default interface IProduct {
   imgUrl: string;
   description: string;
   price: number;
+  category: string;
 }

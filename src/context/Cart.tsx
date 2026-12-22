@@ -1,4 +1,4 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import ICart from "../interfaces/ICart";
 import IProduct from "../interfaces/IProduct";
 
@@ -27,22 +27,32 @@ const CartContext = createContext<ICartContext>({
 CartContext.displayName = "cart";
 
 const CartProvider = ({ children }: React.PropsWithChildren) => {
-  const [cart, setCart] = useState<ICart>({
-    products: [],
-    qtd_total: 0,
-    price_total: 0,
+  const [cart, setCart] = useState<ICart>(() => {
+    const savedCart = localStorage.getItem("cart");
+
+    return savedCart
+      ? JSON.parse(savedCart)
+      : {
+          products: [],
+          qtd_total: 0,
+          price_total: 0,
+        };
   });
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const addProductToCart = (product: IProduct) => {
     let updateProducts;
 
     const existeProduto = cart.products.find(
-      (prod) => prod.name === product.name
+      (prod) => prod.name === product.name,
     );
 
     if (existeProduto) {
       updateProducts = cart.products.map((prod) =>
-        prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod
+        prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod,
       );
     } else {
       updateProducts = [...cart.products, { ...product, qtd: 1 }];
@@ -60,7 +70,7 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
 
   const increaseQuantity = (product: IProduct) => {
     const updateProducts = cart.products.map((prod) =>
-      prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod
+      prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod,
     );
     const updateQtdTotal = cart.qtd_total + 1;
     const updatePriceTotal = cart.price_total + product.price;
@@ -79,7 +89,7 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
       updateProducts = cart.products.filter((prod) => prod.id !== product.id);
     } else {
       updateProducts = cart.products.map((prod) =>
-        prod.name === product.name ? { ...prod, qtd: prod.qtd - 1 } : prod
+        prod.name === product.name ? { ...prod, qtd: prod.qtd - 1 } : prod,
       );
     }
 

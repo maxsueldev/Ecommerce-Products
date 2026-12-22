@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { CartContext } from "../../context/Cart";
-import CardProductCart from "../../components/CardProductCart";
+// import CardProductCart from "../../components/CardProductCart";
 import { formatCurrency } from "../../utils";
 import { useNavigate } from "react-router-dom";
 
@@ -27,7 +27,7 @@ export default function Carrinho() {
         <ul className="space-y-8 mt-20">
           {cart.products.map((product) => (
             <li key={product.id}>
-              <CardProductCart product={product} />
+              {/* <CardProductCart product={product} /> */}
             </li>
           ))}
         </ul>

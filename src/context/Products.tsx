@@ -22,11 +22,16 @@ const ProductsProvider = ({ children }: { children: ReactNode }) => {
 
   async function fetchProducts() {
     try {
-      await fetch("/data/products.json")
-        .then((resp) => resp.json())
-        .then((data) => setProducts(data));
-    } catch (e) {
-      console.log(e);
+      const response = await fetch("/data/products.json");
+
+      if (!response.ok) {
+        throw new Error(`Erro ao buscar produtos: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setProducts(data.products);
+    } catch (error) {
+      console.error(error);
     }
   }
 
