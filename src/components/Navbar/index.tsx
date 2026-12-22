@@ -1,31 +1,42 @@
 import { Link } from "react-router-dom";
-import { ShoppingCart } from "lucide-react";
 import { CartContext } from "../../context/Cart";
 import { useContext } from "react";
+import { HiOutlineShoppingBag } from "react-icons/hi";
+import { MdOutlineShoppingCart } from "react-icons/md";
+import Container from "../Container";
 
 export default function Navbar() {
   const { cart } = useContext(CartContext);
 
   return (
-    <div className="px-16 py-4 flex justify-between bg-black text-white text-xl">
-      <nav>
-        <ul className="flex gap-x-12">
-          <li>
-            <Link to="/" className="hover:text-red-600">
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/carrinho" className="hover:text-red-600">
-              Carrinho
-            </Link>
-          </li>
-        </ul>
-      </nav>
-      <Link to="/carrinho" className="flex gap-2 justify-center cursor-pointer">
-        <ShoppingCart />
-        <p>{cart.qtd_total}</p>
-      </Link>
+    <div className="py-3 bg-surfacecontainerlowest border-b-2 border-outlinevariant text-primary">
+      <Container>
+        <div className="flex justify-between">
+          <Link to="/">
+            <div className="flex items-center gap-2">
+              <div className="p-2 bg-primary rounded-md">
+                <HiOutlineShoppingBag
+                  color="#ffffff"
+                  strokeWidth={2}
+                  size={20}
+                />
+              </div>
+              <p className="font-radioCanada font-semibold">
+                Ecommerce Products
+              </p>
+            </div>
+          </Link>
+
+          <Link
+            to="/carrinho"
+            className="flex gap-2 justify-center cursor-pointer"
+          >
+            <div className="p-2 border border-outlinevariant rounded-md">
+              <MdOutlineShoppingCart color="#003441" size={20} />
+            </div>
+          </Link>
+        </div>
+      </Container>
     </div>
   );
 }

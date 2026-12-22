@@ -1,1 +1,47 @@
 @import "tailwindcss";
+
+@utility no-scrollbar {
+  /* Firefox e Edge antigo */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  /* Chrome, Safari e Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@theme {
+  --color-primary: #003441;
+  --color-primarycontainer: #0f4c5c;
+  --color-secondary: #a23e18;
+  --color-secondarycontainer: #fe8357;
+  --color-tertiary: #482700;
+  --color-tertiarycontainer: #623d13;
+  --color-surface: #f8f9ff;
+  --color-surfacecontainer: #e5eeff;
+  --color-surfacebright: #f8f9ff;
+  --color-outline: #70787c;
+  --color-success: #15803d;
+  --color-error: #ba1a1a;
+  --color-background: #f8f9ff;
+  --color-errorcontainer: #ffdad6;
+  --color-inverseprimary: #9acee1;
+  --color-inversesurface: #213145;
+  --color-outlinevariant: #c0c8cb;
+  --color-successcontainer: #dcfce7;
+  --color-surfacecontainerhigh: #dce9ff;
+  --color-surfacecontainerhighest: #d3e4fe;
+  --color-surfacecontainerlow: #eff4ff;
+  --color-surfacecontainerlowest: #ffffff;
+  --color-surfacedim: #cbdbf5;
+  --color-surfacevariant: #dce4e7;
+
+  --font-radioCanada: "Radio Canada Big", sans-serif;
+  --font-firaCode: "Fira Code", sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: "Red Hat Text", sans-serif;
+}

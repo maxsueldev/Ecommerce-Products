@@ -1,0 +1,12 @@
+{
+  "products": [
+    {
+      "id": 0,
+      "name": "Fone Studio Wireless",
+      "description": "Cancelamento ativo de ruído, Bluetooth 5.3 e autonomia de até 36 horas.",
+      "price": 649.9,
+      "category": "Áudio",
+      "imgUrl": "https://ecommerce-products-max.vercel.app/images/fone.png"
+    }
+  ]
+}

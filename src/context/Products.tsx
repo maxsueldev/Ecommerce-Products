@@ -22,7 +22,7 @@ const ProductsProvider = ({ children }: { children: ReactNode }) => {
 
   async function fetchProducts() {
     try {
-      await fetch("https://products-json-max.vercel.app/products")
+      await fetch("/data/products.json")
         .then((resp) => resp.json())
         .then((data) => setProducts(data));
     } catch (e) {
