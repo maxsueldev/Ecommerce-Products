@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { ProductsContext } from "../../context/Products";
+// import { useContext } from "react";
+// import { ProductsContext } from "../../context/Products";
 // import Card from "../../components/Card";
 
 import { useState } from "react";
@@ -7,7 +7,7 @@ import Container from "../../components/Container";
 import Filter from "../../components/Filter";
 
 export default function Home() {
-  const { products } = useContext(ProductsContext);
+  // const { products } = useContext(ProductsContext);
   const filters = [
     "Todos",
     "Áudio",

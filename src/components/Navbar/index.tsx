@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { CartContext } from "../../context/Cart";
-import { useContext } from "react";
+// import { CartContext } from "../../context/Cart";
+// import { useContext } from "react";
 import { HiOutlineShoppingBag } from "react-icons/hi";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import Container from "../Container";
 
 export default function Navbar() {
-  const { cart } = useContext(CartContext);
+  // const { cart } = useContext(CartContext);
 
   return (
     <div className="py-3 bg-surfacecontainerlowest border-b-2 border-outlinevariant text-primary">
