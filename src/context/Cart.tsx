@@ -1,13 +1,13 @@
 import React, { createContext, useEffect, useState } from "react";
-import ICart from "../interfaces/ICart";
+import ICart, { ICartProduct } from "../interfaces/ICart";
 import IProduct from "../interfaces/IProduct";
 
 interface ICartContext {
   cart: ICart;
   setCart: React.Dispatch<React.SetStateAction<ICart>>;
   addProductToCart: (product: IProduct) => void;
-  increaseQuantity: (product: IProduct) => void;
-  decreaseQuantity: (product: IProduct) => void;
+  increaseQuantity: (product: ICartProduct) => void;
+  decreaseQuantity: (product: ICartProduct) => void;
   finalizePurchase: () => void;
 }
 
@@ -44,19 +44,14 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
   }, [cart]);
 
   const addProductToCart = (product: IProduct) => {
-    let updateProducts;
+    if (product.amount <= 0) return;
 
-    const existeProduto = cart.products.find(
-      (prod) => prod.name === product.name,
-    );
-
-    if (existeProduto) {
-      updateProducts = cart.products.map((prod) =>
-        prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod,
-      );
-    } else {
-      updateProducts = [...cart.products, { ...product, qtd: 1 }];
-    }
+    const existeProduto = cart.products.some((prod) => prod.id === product.id);
+    const updateProducts = existeProduto
+      ? cart.products.map((prod) =>
+          prod.id === product.id ? { ...prod, qtd: prod.qtd + 1 } : prod,
+        )
+      : [...cart.products, { ...product, qtd: 1 }];
 
     const updateQtdTotal = cart.qtd_total + 1;
     const updatePriceTotal = cart.price_total + product.price;
@@ -68,9 +63,11 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
     });
   };
 
-  const increaseQuantity = (product: IProduct) => {
+  const increaseQuantity = (product: ICartProduct) => {
+    if (product.qtd >= product.amount) return;
+
     const updateProducts = cart.products.map((prod) =>
-      prod.name === product.name ? { ...prod, qtd: prod.qtd + 1 } : prod,
+      prod.id === product.id ? { ...prod, qtd: prod.qtd + 1 } : prod,
     );
     const updateQtdTotal = cart.qtd_total + 1;
     const updatePriceTotal = cart.price_total + product.price;
@@ -82,14 +79,14 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
     });
   };
 
-  const decreaseQuantity = (product: IProduct) => {
+  const decreaseQuantity = (product: ICartProduct) => {
     let updateProducts;
 
     if (product.qtd === 1) {
       updateProducts = cart.products.filter((prod) => prod.id !== product.id);
     } else {
       updateProducts = cart.products.map((prod) =>
-        prod.name === product.name ? { ...prod, qtd: prod.qtd - 1 } : prod,
+        prod.id === product.id ? { ...prod, qtd: prod.qtd - 1 } : prod,
       );
     }
 

@@ -1,8 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
-import Carrinho from "./pages/Carrinho";
-import FinalizarCompra from "./pages/FinalizarCompra";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
 export default function RouterApp() {
   return (
@@ -11,8 +11,8 @@ export default function RouterApp() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/carrinho" element={<Carrinho />} />
-        <Route path="/finalizarCompra" element={<FinalizarCompra />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
       </Routes>
     </BrowserRouter>
   );

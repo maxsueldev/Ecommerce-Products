@@ -5,6 +5,7 @@
       "name": "Fone Studio Wireless",
       "description": "Cancelamento ativo de ruído, Bluetooth 5.3 e autonomia de até 36 horas.",
       "price": 649.9,
+      "amount": 4,
       "category": "Áudio",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/fone.png"
     },
@@ -13,6 +14,7 @@
       "name": "Teclado Mecânico Compacto 75%",
       "description": "Switches táteis silenciosos, conexão USB-C e estrutura em alumínio.",
       "price": 489.0,
+      "amount": 2,
       "category": "Periféricos",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/teclado.jpg"
     },
@@ -21,6 +23,7 @@
       "name": "Luminária de Mesa Minimalista",
       "description": "Ajuste contínuo de temperatura de cor e haste articulada em metal.",
       "price": 329.9,
+      "amount": 3,
       "category": "Escritório",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/luminaria.png"
     },
@@ -29,6 +32,7 @@
       "name": "Garrafa Térmica Aço Matte",
       "description": "Parede dupla em inox 18/8 que conserva bebidas geladas por 24 horas.",
       "price": 149.9,
+      "amount": 12,
       "category": "Acessórios",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/garrafa.png"
     },
@@ -37,6 +41,7 @@
       "name": "Mochila Urbana Impermeável",
       "description": "Compartimento acolchoado para notebook de 16 e zíperes selados.",
       "price": 389.0,
+      "amount": 2,
       "category": "Acessórios",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/mochila.png"
     },
@@ -45,6 +50,7 @@
       "name": "Caneca Cerâmica Artesanal",
       "description": "Queima em alta temperatura com esmalte acetinado e alça ergonômica.",
       "price": 89.9,
+      "amount": 0,
       "category": "Casa",
       "imgUrl": "https://ecommerce-products-max.vercel.app/images/caneca.png"
     }
