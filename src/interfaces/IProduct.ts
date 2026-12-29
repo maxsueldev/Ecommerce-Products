@@ -3,6 +3,7 @@ export default interface IProduct {
   name: string;
   description: string;
   price: number;
+  qtd: number;
   amount: number;
   category: string;
   imgUrl: string;

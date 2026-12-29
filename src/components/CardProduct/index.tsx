@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import IProduct from "../../interfaces/IProduct";
+import { ProductsContext } from "../../context/Products";
 
 interface ICardProductsProps {
   product: IProduct;
@@ -6,12 +8,9 @@ interface ICardProductsProps {
 }
 
 const CardProduct = ({ product, addProductToCart }: ICardProductsProps) => {
-  const formattedPrice = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(product.price);
-
   const hasStock = product.amount > 0;
+
+  const { formattedPrice } = useContext(ProductsContext);
 
   return (
     <div className="border border-outlinevariant rounded-xl font-semibold flex flex-col">
@@ -37,7 +36,9 @@ const CardProduct = ({ product, addProductToCart }: ICardProductsProps) => {
           <p className="hidden md:inline text-xs leading-relaxed text-outline">
             {product.description}
           </p>
-          <p className="mt-1 text-base md:text-lg">{formattedPrice}</p>
+          <p className="mt-1 text-base md:text-lg">
+            {formattedPrice(product.price)}
+          </p>
         </div>
         <button
           onClick={() => addProductToCart(product)}

@@ -8,6 +8,7 @@ interface ICartContext {
   addProductToCart: (product: IProduct) => void;
   increaseQuantity: (product: ICartProduct) => void;
   decreaseQuantity: (product: ICartProduct) => void;
+  removeProductToCart: (product: ICartProduct) => void;
   finalizePurchase: () => void;
 }
 
@@ -21,6 +22,7 @@ const CartContext = createContext<ICartContext>({
   addProductToCart: () => {},
   increaseQuantity: () => {},
   decreaseQuantity: () => {},
+  removeProductToCart: () => {},
   finalizePurchase: () => {},
 });
 
@@ -100,6 +102,21 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
     });
   };
 
+  const removeProductToCart = (product: IProduct) => {
+    let updateProducts;
+
+    updateProducts = cart.products.filter((prod) => prod.id !== product.id);
+
+    const updateQtdTotal = cart.qtd_total - product.qtd;
+    const updatePriceTotal = cart.price_total - product.price * product.qtd;
+
+    setCart({
+      products: updateProducts,
+      qtd_total: updateQtdTotal,
+      price_total: updatePriceTotal,
+    });
+  };
+
   const finalizePurchase = () => {
     setCart({
       products: [],
@@ -116,6 +133,7 @@ const CartProvider = ({ children }: React.PropsWithChildren) => {
         addProductToCart,
         increaseQuantity,
         decreaseQuantity,
+        removeProductToCart,
         finalizePurchase,
       }}
     >

@@ -14,12 +14,14 @@ interface IProductsContext {
   products: IProduct[];
   setProducts: React.Dispatch<React.SetStateAction<IProduct[]>>;
   isReady: boolean;
+  formattedPrice: (price: number) => string;
 }
 
 const ProductsContext = createContext<IProductsContext>({
   products: [],
   setProducts: () => {},
   isReady: false,
+  formattedPrice: () => "",
 });
 
 ProductsContext.displayName = "products";
@@ -132,8 +134,17 @@ const ProductsProvider = ({ children }: { children: ReactNode }) => {
     setIsReady(true);
   }, [cart, hasLoaded, products, setCart]);
 
+  const formattedPrice = (price: number) => {
+    return new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    }).format(price);
+  };
+
   return (
-    <ProductsContext.Provider value={{ products, setProducts, isReady }}>
+    <ProductsContext.Provider
+      value={{ products, setProducts, isReady, formattedPrice }}
+    >
       {children}
     </ProductsContext.Provider>
   );
