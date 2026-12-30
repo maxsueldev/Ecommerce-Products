@@ -259,7 +259,7 @@ const Checkout = () => {
                   </label>
 
                   <div className="flex gap-2 items-center">
-                    <div className="w-[85%] md:w-[70%]">
+                    <div className="w-[70%]">
                       <input
                         type="text"
                         inputMode="numeric"
@@ -288,7 +288,7 @@ const Checkout = () => {
                       type="button"
                       onClick={() => handleSearchCep(cep)}
                       disabled={isSearchingCep}
-                      className="p-0.5 w-[15%] md:w-[30%] text-sm border border-outlinevariant rounded-md cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                      className="p-0.5 w-[30%] text-sm border border-outlinevariant rounded-md cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                     >
                       {isSearchingCep ? "Buscando..." : "Buscar CEP"}
                     </button>
